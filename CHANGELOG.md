@@ -1,5 +1,20 @@
 # Journal des changements
 
+## 1.1.0_beta1 — 2026-11-17
+
+Version de test, pour **GLPI 12**. Mêmes fonctions, mêmes tables et mêmes réglages que la 1.0.0_beta1 pour GLPI 11.
+
+Après la mise à jour de GLPI 11 vers GLPI 12 : remplacer le dossier du plugin, puis cliquer « Mettre à jour » dans
+Configuration → Plugins. Aucune migration de base.
+
+- **Plus de jeton CSRF** : GLPI 12 contrôle l'origine des requêtes (`Sec-Fetch-Site`, `Origin`). Le champ
+  `_glpi_csrf_token` du formulaire, l'en-tête `X-Glpi-Csrf-Token` des appels de la page et le crochet
+  `csrf_compliant` sont retirés ; `Session::getNewCSRFToken()`, dépréciée, n'est plus appelée.
+- Plus d'`include` de `inc/includes.php` dans `front/` et `ajax/` (fichier obsolète en GLPI 12).
+- GLPI 12.0.0 à 12.0.99, PHP 8.3 au minimum.
+- Contrôlé contre le code de GLPI 12.0.0 : les 18 classes se chargent, aucun appel absent ni déprécié
+  (`tests/glpi_classes.php`, `tests/glpi_appels.php`). L'installation sur un GLPI 12 réel reste à faire.
+
 ## 1.0.0_beta1 — 2026-11-17
 
 Version de test, pour GLPI 11. Le plugin, un temps arrêté, est de nouveau maintenu : il a été réécrit.

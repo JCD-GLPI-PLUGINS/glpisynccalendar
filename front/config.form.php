@@ -1,13 +1,11 @@
 <?php
 
-include('../../../inc/includes.php');
-
 Session::checkLoginUser();
 if (!PluginGlpisyncCalendarConfig::canAdmin()) {
     throw new \Glpi\Exception\Http\AccessDeniedHttpException();
 }
 
-// Le jeton CSRF du formulaire est vérifié par GLPI avant d'arriver ici.
+// GLPI a contrôlé l'origine de la requête (Sec-Fetch-Site, Origin) avant d'arriver ici.
 if (isset($_POST['update'])) {
     $errors = PluginGlpisyncCalendarConfig::saveConfiguration($_POST);
     foreach ($errors as $error) {

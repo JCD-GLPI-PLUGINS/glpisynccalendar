@@ -7,11 +7,9 @@
  *                      technicien prévenu par invitation : envoi d'une invitation de test.
  *  - force_sync      : remettre en file les tâches à venir d'un technicien.
  *
- * Le jeton CSRF est vérifié par GLPI avant d'arriver ici (en-tête
- * X-Glpi-Csrf-Token des requêtes AJAX).
+ * GLPI a contrôlé l'origine de la requête (Sec-Fetch-Site, Origin) avant
+ * d'arriver ici : les appels de la page sont des POST de la même origine.
  */
-
-include('../../../inc/includes.php');
 
 Session::checkLoginUser();
 

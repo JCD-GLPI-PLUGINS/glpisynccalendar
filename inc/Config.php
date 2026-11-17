@@ -777,7 +777,6 @@ class PluginGlpisyncCalendarConfig extends CommonDBTM
         echo "<div class='d-flex justify-content-end mt-2'>" . PluginGlpisyncCalendarHelp::documentationButton() . "</div>";
 
         echo "<form method='post' action='" . htmlescape($web . '/front/config.form.php') . "' autocomplete='off'>";
-        echo Html::hidden('_glpi_csrf_token', ['value' => Session::getNewCSRFToken()]);
 
         // ==================================================================
         //  1. Ce qui est synchronisé
@@ -1016,7 +1015,6 @@ class PluginGlpisyncCalendarConfig extends CommonDBTM
     {
         $settings = json_encode([
             'url'  => $web . '/ajax/action.php',
-            'csrf' => Session::getNewCSRFToken(),
             'solution' => __('Voir la solution', 'glpisynccalendar'),
         ], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
@@ -1094,8 +1092,7 @@ class PluginGlpisyncCalendarConfig extends CommonDBTM
          method: 'POST',
          credentials: 'same-origin',
          headers: {
-            'X-Requested-With': 'XMLHttpRequest',
-            'X-Glpi-Csrf-Token': current.csrf
+            'X-Requested-With': 'XMLHttpRequest'
          },
          body: body
       }).then(function (response) {

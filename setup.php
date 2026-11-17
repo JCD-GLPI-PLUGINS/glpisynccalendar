@@ -1,8 +1,8 @@
 <?php
 
-define('PLUGIN_GLPISYNCCALENDAR_VERSION', '1.0.0_beta1');
-define('PLUGIN_GLPISYNCCALENDAR_MIN_GLPI', '11.0.0');
-define('PLUGIN_GLPISYNCCALENDAR_MAX_GLPI', '11.9.99');
+define('PLUGIN_GLPISYNCCALENDAR_VERSION', '1.1.0_beta1');
+define('PLUGIN_GLPISYNCCALENDAR_MIN_GLPI', '12.0.0');
+define('PLUGIN_GLPISYNCCALENDAR_MAX_GLPI', '12.0.99');
 define('PLUGIN_GLPISYNCCALENDAR_DIR', __DIR__);
 
 /*
@@ -23,8 +23,9 @@ function plugin_init_glpisynccalendar(): void
 
     $plugin_key = PLUGIN_GLPISYNCCALENDAR_PLUGIN_KEY;
 
-    $PLUGIN_HOOKS['csrf_compliant'][$plugin_key] = true;
-    $PLUGIN_HOOKS['config_page'][$plugin_key]    = '../../front/config.form.php?forcetab='
+    // GLPI 12 contrôle lui-même l'origine des requêtes (Sec-Fetch-Site, Origin) :
+    // plus de jeton CSRF, plus de déclaration de compatibilité à faire ici.
+    $PLUGIN_HOOKS['config_page'][$plugin_key] = '../../front/config.form.php?forcetab='
         . urlencode(PluginGlpisyncCalendarConfig::FORCETAB);
 
     // Secret client Microsoft et clé du compte de service Google : chiffrés par
@@ -55,14 +56,14 @@ function plugin_version_glpisynccalendar(): array
         'version'      => PLUGIN_GLPISYNCCALENDAR_VERSION,
         'author'       => 'REINERT Joris',
         'license'      => 'GPLv3',
-        'homepage'     => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/glpisynccalendar/src/branch/GLPI_11/docs/index.md',
+        'homepage'     => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/glpisynccalendar/src/branch/GLPI_12/docs/index.md',
         'requirements' => [
             'glpi' => [
                 'min' => PLUGIN_GLPISYNCCALENDAR_MIN_GLPI,
                 'max' => PLUGIN_GLPISYNCCALENDAR_MAX_GLPI,
             ],
             'php' => [
-                'min' => '8.1.0',
+                'min' => '8.3.0',
             ],
         ],
     ];
