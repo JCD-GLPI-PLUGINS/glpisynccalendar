@@ -55,7 +55,7 @@ function plugin_version_glpisynccalendar(): array
         'name'         => 'GLPI Sync Calendar',
         'version'      => PLUGIN_GLPISYNCCALENDAR_VERSION,
         'author'       => 'REINERT Joris',
-        'license'      => 'GPLv3',
+        'license'      => 'GPLv3+',
         'homepage'     => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/glpisynccalendar/src/branch/GLPI_12/docs/index.md',
         'requirements' => [
             'glpi' => [
