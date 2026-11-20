@@ -13,7 +13,8 @@ Configuration → Plugins. Aucune migration de base.
 - Plus d'`include` de `inc/includes.php` dans `front/` et `ajax/` (fichier obsolète en GLPI 12).
 - GLPI 12.0.0 à 12.0.99, PHP 8.3 au minimum.
 - Contrôlé contre le code de GLPI 12.0.0 : les 18 classes se chargent, aucun appel absent ni déprécié
-  (`tests/glpi_classes.php`, `tests/glpi_appels.php`). L'installation sur un GLPI 12 réel reste à faire.
+  (`tests/glpi_classes.php`, `tests/glpi_appels.php`). Installée et essayée le 19/11/2026 sur un GLPI 12 réel :
+  installation, activation, page de réglages, enregistrement et boutons de test, sans erreur.
 
 ## 1.0.0_beta1 — 2026-11-17
 

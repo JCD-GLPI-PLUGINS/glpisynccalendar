@@ -63,7 +63,7 @@ Le banc ne remplace pas un essai réel. À la date de cette version de test :
 |---|---|
 | Installation et page de réglages sur un GLPI 11 réel | Faits. |
 | Invitation par e-mail sur un GLPI 11 réel | Faite : le mail d'invitation est reçu. L'affichage dans chaque logiciel d'agenda reste à contrôler. |
-| Installation et page de réglages sur un GLPI 12 réel | **À faire.** |
+| Installation et page de réglages sur un GLPI 12 réel | Faites le 19/11/2026 sur le GLPI 12 de test (installation, activation, page de réglages) et sur un GLPI 12.0.0 vide, avec les autres plugins. |
 | Échanges réels avec Microsoft Graph (application, permission, limitation à un groupe) | **À faire.** |
 | Échanges réels avec Google Workspace (compte de service, délégation) | **À faire.** |
 | Sens agenda → GLPI sur de vrais agendas | **À faire.** |
