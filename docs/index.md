@@ -56,5 +56,6 @@ personnel (Outlook.com, Gmail, iCloud).
 Les écrans sont les mêmes dans les deux versions. Le plugin est en **version de test** : voir ce qui a été vérifié et
 ce qui ne l'est pas encore dans [Tests](developpeur/tests.md).
 
-Les captures de cette documentation sont des rendus de la page avec les styles de GLPI, hors d'une instance :
-**toutes les données sont fictives** (personnes, adresses, identifiants).
+Les captures de cette documentation sont des rendus de la page avec les styles de GLPI (hors d'une instance, ou
+dans le GLPI de test pour la fenêtre de documentation) : **toutes les données sont fictives** (personnes, adresses,
+identifiants).
