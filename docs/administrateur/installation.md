@@ -11,7 +11,7 @@ nav_order: 1
 | Composant | GLPI 11 (branche `GLPI_11`) | GLPI 12 (branche `GLPI_12`) |
 |---|---|---|
 | GLPI | 11.x | 12.0.x |
-| Version du plugin | 1.0.x | 1.1.x |
+| Version du plugin | 1.0.x | 1.0.x (même numéro) |
 | PHP | celui que demande GLPI 11 (8.2 ou plus) | 8.3 ou plus |
 | Extensions PHP | `curl` et `openssl` | `curl` et `openssl` |
 
@@ -54,7 +54,7 @@ Depuis une version antérieure au 16/11/2026 (liaison individuelle des comptes) 
 
 ## Passer de GLPI 11 à GLPI 12
 
-Après la mise à jour de GLPI, remplacez le dossier du plugin par celui de la branche `GLPI_12` (version 1.1.x), puis
+Après la mise à jour de GLPI, remplacez le dossier du plugin par celui de la branche `GLPI_12` (même numéro de version), puis
 cliquez **Mettre à jour**. Les tables et les réglages sont les mêmes dans les deux versions.
 
 ## Désinstaller

@@ -1,6 +1,8 @@
 # Journal des changements
 
-## 1.1.0_beta1 — 2026-11-17
+## 1.0.0_beta1 pour GLPI 12 — 2026-11-17
+
+**Numéro commun avec GLPI 11** (20/11/2026) : publiée le 19/11 sous le numéro 1.1.0_beta1, cette version prend le numéro de la version pour GLPI 11. Seule l'étiquette dit la série : `glpisynccalendar-1.0.0_beta1_glpi11` et `glpisynccalendar-1.0.0_beta1_glpi12`. Sur un GLPI 12 où la 1.1.0_beta1 est installée : remplacer le dossier, puis « Mettre à jour » (aucun changement de base).
 
 Version de test, pour **GLPI 12**. Mêmes fonctions, mêmes tables et mêmes réglages que la 1.0.0_beta1 pour GLPI 11.
 
@@ -16,7 +18,7 @@ Configuration → Plugins. Aucune migration de base.
   (`tests/glpi_classes.php`, `tests/glpi_appels.php`). Installée et essayée le 19/11/2026 sur un GLPI 12 réel :
   installation, activation, page de réglages, enregistrement et boutons de test, sans erreur.
 
-## 1.0.0_beta1 — 2026-11-17
+## 1.0.0_beta1 pour GLPI 11 — 2026-11-17
 
 Version de test, pour GLPI 11. Le plugin, un temps arrêté, est de nouveau maintenu : il a été réécrit.
 
