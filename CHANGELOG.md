@@ -2,6 +2,8 @@
 
 ## 1.0.0_beta1 — 2026-11-17
 
+Licence (20/11/2026) : GNU GPL v3 ou ultérieure, la même pour tous les plugins ; texte complet dans `LICENSE`.
+
 Affichage (20/11/2026) : onglets de la documentation intégrée soulignés, comme dans les autres plugins.
 
 Version de test, pour GLPI 11. Le plugin, un temps arrêté, est de nouveau maintenu : il a été réécrit.
