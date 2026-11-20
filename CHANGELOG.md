@@ -2,6 +2,8 @@
 
 ## 1.0.0_beta1 — 2026-11-17
 
+Affichage (20/11/2026) : onglets de la documentation intégrée soulignés, comme dans les autres plugins.
+
 Version de test, pour GLPI 11. Le plugin, un temps arrêté, est de nouveau maintenu : il a été réécrit.
 
 **Depuis une version antérieure au 16/11/2026 : désinstaller le plugin puis le réinstaller.** Ses tables ont changé ;
