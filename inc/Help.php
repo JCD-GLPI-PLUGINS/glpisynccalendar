@@ -252,7 +252,7 @@ class PluginGlpisyncCalendarHelp
             . "<button type='button' class='btn' data-glpisync-doc-clear>" . $clear . "</button>"
             . "</div>"
             . "<div class='small text-secondary mt-2' role='status' data-glpisync-doc-status>" . htmlescape($hint) . "</div>"
-            . "<ul class='nav nav-tabs mt-3' role='tablist'>" . $nav . "</ul>"
+            . "<style>.nav.glpisync-doc-tabs .nav-link { color: var(--tblr-secondary, #6c757d); padding-left: .75rem; padding-right: .75rem; } .nav.glpisync-doc-tabs .nav-item + .nav-item { margin-left: 0; } .nav.glpisync-doc-tabs .nav-link:hover, .nav.glpisync-doc-tabs .nav-link:focus { color: var(--tblr-body-color); } .nav.glpisync-doc-tabs .nav-link.active { color: var(--tblr-body-color); font-weight: 600; }</style><ul class='nav nav-tabs nav-bordered glpisync-doc-tabs mt-3' role='tablist'>" . $nav . "</ul>"
             . "</div>"
             . "<div class='modal-body pt-0' style='min-height:55vh'><div class='tab-content'>" . $panes . "</div></div>"
             . "<div class='modal-footer'><button type='button' class='btn btn-primary' data-bs-dismiss='modal'>"
