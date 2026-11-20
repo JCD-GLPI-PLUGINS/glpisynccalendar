@@ -27,7 +27,7 @@ GLPI Sync Calendar (*glpisynccalendar*, anciennement *GLPISync365*) est un plugi
 
 | GLPI | Branche | Version du plugin | Étiquette |
 |---|---|---|---|
-| 12.0.x | `GLPI_12` | 1.1.0_beta1 | `glpisynccalendar-1.1.0_beta1_glpi12` (préversion) |
+| 12.0.x | `GLPI_12` | 1.0.0_beta1 | `glpisynccalendar-1.0.0_beta1_glpi12` (préversion) |
 | 11.x | `GLPI_11` | 1.0.0_beta1 | `glpisynccalendar-1.0.0_beta1_glpi11` (préversion) |
 
 Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.

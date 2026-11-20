@@ -51,7 +51,7 @@ personnel (Outlook.com, Gmail, iCloud).
 | GLPI | Version du plugin | Branche |
 |---|---|---|
 | GLPI 11.x | 1.0.0_beta1 | `GLPI_11` |
-| GLPI 12.0.x | 1.1.0_beta1 | `GLPI_12` |
+| GLPI 12.0.x | 1.0.0_beta1 | `GLPI_12` |
 
 Les écrans sont les mêmes dans les deux versions. Le plugin est en **version de test** : voir ce qui a été vérifié et
 ce qui ne l'est pas encore dans [Tests](developpeur/tests.md).
