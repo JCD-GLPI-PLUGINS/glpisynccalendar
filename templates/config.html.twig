@@ -1,0 +1,88 @@
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+<div class="container-fluid">
+   <div class="d-flex justify-content-end mb-3">{{ documentation|raw }}</div>
+   <form method="post" action="{{ action }}" autocomplete="off">
+      {% if with_csrf %}{{ fields.csrfField() }}{% endif %}
+      <div class="card mb-3">
+         <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-arrows-exchange me-2" aria-hidden="true"></i>Synchronisation</h3>
+         </div>
+         <div class="card-body">
+            <div class="row">
+               {{ fields.dropdownArrayField('direction', direction, directions, 'Sens de synchronisation', {
+                  noselect2: true, add_field_html: direction_help,
+               }) }}
+               {{ fields.dropdownArrayField('private_events', private_events, private_modes, 'Rendez-vous privés', {
+                  noselect2: true, add_field_html: private_help,
+               }) }}
+            </div>
+         </div>
+      </div>
+      {% for method in methods %}
+         <div class="card mb-3">
+            <div class="card-header">
+               <h3 class="card-title"><i class="ti ti-{{ method.icon }} me-2" aria-hidden="true"></i>{{ method.title }}</h3>
+               <div class="card-actions">{{ method.help|raw }}</div>
+            </div>
+            <div class="card-body">
+               {% if method.provider == microsoft %}
+                  {% if sources|length > 1 %}
+                     <div class="row">
+                        {{ fields.dropdownArrayField('ms_source', source, sources, 'Application Entra', {
+                           noselect2: true, add_data_attributes: {'glpisync-switch': 'source'},
+                        }) }}
+                     </div>
+                  {% else %}
+                     {{ fields.hiddenField('ms_source', 'own') }}
+                  {% endif %}
+                  <div class="row" data-glpisync-source="own"{% if source != 'own' %} style="display:none"{% endif %}>
+                     {{ fields.textField('tenant_id', tenant_id, 'Identifiant du locataire (Tenant ID)', {id: 'glpisync-tenant'}) }}
+                     {{ fields.textField('client_id', client_id, 'Identifiant de l’application (Client ID)', {id: 'glpisync-client'}) }}
+                     {{ fields.passwordField('client_secret', '', 'Secret client', {
+                        id: 'glpisync-secret', clearable: false,
+                        helper: has_client_secret ? 'Laissez vide pour conserver le secret enregistré.' : '',
+                        additional_attributes: {autocomplete: 'new-password'},
+                     }) }}
+                  </div>
+               {% elseif method.provider == google %}
+                  <div class="row">
+                     {{ fields.textareaField('google_key', '', 'Clé du compte de service (fichier JSON)', {
+                        id: 'glpisync-google-key', rows: 4, full_width: true,
+                        helper: google_email ? 'Laissez vide pour conserver la clé enregistrée.' : 'Collez le contenu du fichier JSON.',
+                     }) }}
+                     {% if google_email %}
+                        {{ fields.readOnlyField('', google_email, 'Compte de service enregistré') }}
+                        {{ fields.readOnlyField('', google_client_id, 'ID client à autoriser') }}
+                     {% endif %}
+                  </div>
+               {% elseif sender %}
+                  <div class="row">
+                     {{ fields.readOnlyField('', sender, 'Expéditeur des invitations') }}
+                  </div>
+               {% endif %}
+               <div class="row">
+                  {{ fields.dropdownArrayField('users_' ~ method.provider, null, users, method.users_label, {
+                     values: method.users, multiple: true,
+                  }) }}
+               </div>
+               {% if method.error %}
+                  <div class="alert alert-warning mt-2">{{ method.error }}</div>
+               {% endif %}
+               <div class="d-flex flex-row-reverse gap-2">
+                  <button type="button" class="btn btn-outline-secondary" data-glpisync-action="test_connection" data-provider="{{ method.provider }}" title="Teste les valeurs enregistrées">
+                     <i class="ti ti-plug-connected" aria-hidden="true"></i><span>{{ method.test_label }}</span>
+                  </button>
+               </div>
+               <div class="alert mt-2 mb-0 d-none glpisync-result" role="status"></div>
+            </div>
+         </div>
+      {% endfor %}
+      <div class="d-flex flex-row-reverse gap-2 mb-3">
+         <button type="submit" name="update" value="1" class="btn btn-primary">
+            <i class="ti ti-device-floppy" aria-hidden="true"></i><span>{{ _x('button', 'Save') }}</span>
+         </button>
+      </div>
+   </form>
+   {{ status|raw }}
+</div>

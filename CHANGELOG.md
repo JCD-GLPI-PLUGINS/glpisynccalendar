@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 1.0.0_beta2 — 2026-12-10
+
+La configuration de la synchronisation, de Microsoft 365, de Google Agenda et des invitations utilise les cartes et les champs natifs de GLPI. Le suivi et les tests restent accessibles depuis la page.
+
+Copier le dossier de la version prévue pour votre GLPI, puis choisir « Mettre à jour » et « Activer » dans **Configuration → Plugins**.
+
 ## 1.0.0_beta1 — 2026-11-17
 
 Licence (20/11/2026) : GNU GPL v3 ou ultérieure, la même pour tous les plugins ; texte complet dans `LICENSE`.

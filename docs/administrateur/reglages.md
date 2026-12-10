@@ -7,7 +7,7 @@ nav_order: 3
 # La page de réglages
 
 Les réglages sont dans **Configuration → Générale → onglet GLPI Sync Calendar** (droit de modifier la configuration
-de GLPI). La page ne porte que les réglages : chaque bloc a un bouton d'aide qui ouvre la documentation au bon endroit.
+de GLPI). La page ne porte que les réglages : chaque carte de connexion a un bouton d’aide qui ouvre la documentation au bon endroit.
 
 ![La page de réglages](../images/reglages.png)
 
@@ -19,7 +19,7 @@ de GLPI). La page ne porte que les réglages : chaque bloc a un bouton d'aide qu
 | **2. Comment GLPI atteint l'agenda des techniciens** | Un bloc par méthode (Outlook, Google Agenda, invitation), avec sa connexion, son bouton **Tester la connexion** et sa liste de techniciens. |
 | **3. Suivi** | Pour chaque technicien : sa méthode, l'adresse qui répond, son dernier envoi, sa dernière erreur, et deux boutons. |
 
-Le bouton **Enregistrer** vaut pour les parties 1 et 2. Un bloc sans technicien n'a pas besoin d'être renseigné.
+Le bouton **Sauvegarder**, sous les cartes de connexion, enregistre les parties 1 et 2. Une carte sans technicien n’a pas besoin d’être renseignée.
 
 ## 1. Sens de synchronisation
 

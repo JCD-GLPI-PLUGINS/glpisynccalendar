@@ -715,191 +715,61 @@ class PluginGlpisyncCalendarConfig extends CommonDBTM
         $GOOGLE = PluginGlpisyncCalendarConstants::PROVIDER_GOOGLE;
         $INVITE = PluginGlpisyncCalendarConstants::PROVIDER_INVITE;
 
-        $hidden = static fn (bool $shown): string => $shown ? '' : " style='display:none'";
-        $selected = static fn (bool $on): string => $on ? ' selected' : '';
-
-        // La page ne porte que les réglages : toute explication est dans la
-        // documentation, que le bouton d'aide de chaque bloc ouvre au bon endroit.
-
-        // Titre d'une partie de la page.
-        $part = static function (string $title): void {
-            echo "<h2 class='mt-4 mb-3'>" . htmlescape($title) . "</h2>";
-        };
-
-        // En-tête d'un bloc de réglage : titre et bouton d'aide.
-        $setting = static function (string $title, string $item): void {
-            echo "<div class='col-lg-6 d-flex'><div class='card mb-3 w-100'>";
-            echo "<div class='card-header'><h3 class='card-title'>" . htmlescape($title) . "</h3>"
-                . "<div class='card-actions'>"
-                . PluginGlpisyncCalendarHelp::button(PluginGlpisyncCalendarHelp::TAB_SETTINGS, 'Comment ça marche ?', $item)
-                . "</div></div>";
-            echo "<div class='card-body'>";
-        };
-
-        // En-tête d'un bloc « méthode » : titre, nombre de techniciens, bouton d'aide.
-        $method = static function (string $provider, string $title) use ($synchronized): void {
-            $count = count(array_keys($synchronized, $provider, true));
-            echo "<div class='card mb-3'>";
-            echo "<div class='card-header'><h3 class='card-title'>" . htmlescape($title) . "</h3>";
-            echo "<div class='card-actions d-flex align-items-center gap-2'><span class='badge "
-                . ($count > 0 ? 'bg-green text-white' : 'bg-secondary text-white')
-                . "'>" . ($count > 0 ? sprintf('%d technicien(s)', $count) : 'Non utilisée') . "</span>"
-                . PluginGlpisyncCalendarHelp::button($provider) . "</div>";
-            echo "</div>";
-            echo "<div class='card-body'>";
-        };
-
-        $connection = static function (string $provider, string $label) use ($synchronized): void {
-            $error = PluginGlpisyncCalendarConfig::getBlockingError($provider);
-            $in_use = in_array($provider, $synchronized, true);
-            echo "<div class='mt-3'>";
-            // Connexion vide et aucun technicien : cette méthode n'est simplement pas utilisée.
-            if ($error !== null && $in_use) {
-                echo "<div class='alert alert-warning'>" . htmlescape($error) . "</div>";
-            }
-            echo "<button type='button' class='btn btn-outline-primary' data-glpisync-action='test_connection' "
-                . "data-provider='" . htmlescape($provider) . "' title='Teste les valeurs enregistrées'>"
-                . "<i class='ti ti-plug-connected me-1'></i>" . htmlescape($label) . "</button>";
-            echo "<div class='alert mt-3 mb-0 d-none glpisync-result' role='status'></div>";
-            echo "</div>";
-        };
-
-        $technicians = static function (string $provider, string $label) use ($all_users, $synchronized): void {
-            echo "<hr class='my-4'>";
-            echo "<label class='form-label'>" . htmlescape($label) . "</label>";
-            Dropdown::showFromArray('users_' . $provider, $all_users, [
-                'values'   => array_keys($synchronized, $provider, true),
-                'multiple' => true,
-                'width'    => '100%',
-            ]);
-        };
-
-        echo "<div class='d-flex justify-content-end mt-2'>" . PluginGlpisyncCalendarHelp::documentationButton() . "</div>";
-
-        echo "<form method='post' action='" . htmlescape($web . '/front/config.form.php') . "' autocomplete='off'>";
-        echo Html::hidden('_glpi_csrf_token', ['value' => Session::getNewCSRFToken()]);
-
-        // ==================================================================
-        //  1. Ce qui est synchronisé
-        // ==================================================================
-        $part('1. Ce qui est synchronisé');
-        echo "<div class='row'>";
-
-        // ---- Sens ----
-        $direction = self::getDirection();
-        $setting('Sens de synchronisation', 'direction');
-        echo "<select class='form-select' name='direction' aria-label='Sens de synchronisation'>";
-        foreach (self::DIRECTIONS as $value => $label) {
-            echo "<option value='" . htmlescape($value) . "'" . $selected($direction === $value) . ">"
-                . htmlescape($label) . "</option>";
-        }
-        echo "</select>";
-        echo "</div></div></div>";
-
-        // ---- Rendez-vous privés ----
-        $private = self::getPrivateMode();
-        $setting('Rendez-vous privés', 'private');
-        echo "<select class='form-select' name='private_events' aria-label='Rendez-vous privés'>";
-        foreach (self::PRIVATE_MODES as $value => $label) {
-            echo "<option value='" . htmlescape($value) . "'" . $selected($private === $value) . ">"
-                . htmlescape($label) . "</option>";
-        }
-        echo "</select>";
-        echo "</div></div></div>";
-
-        echo "</div>";
-
-        // ==================================================================
-        //  2. Comment GLPI atteint l'agenda
-        // ==================================================================
-        $part('2. Comment GLPI atteint l’agenda des techniciens');
-
-        // ---- Microsoft ----
-        $method($MICROSOFT, 'Outlook — Microsoft 365');
-
-        if (count($applications) > 0) {
-            echo "<div class='mb-3'>";
-            echo "<label class='form-label' for='glpisync-source'>Application Entra</label>";
-            echo "<select class='form-select' id='glpisync-source' name='ms_source' data-glpisync-switch='source'>";
-            echo "<option value='own'" . $selected($source === self::SOURCE_OWN)
-                . ">Application dédiée à ce plugin</option>";
-            foreach ($applications as $id => $row) {
-                $name = trim((string) ($row['name'] ?? ''));
-                echo "<option value='" . htmlescape(self::SOURCE_OAUTHSSO . $id) . "'"
-                    . $selected($source === self::SOURCE_OAUTHSSO . $id) . ">Celle d’OAuthSSO : "
-                    . htmlescape($name !== '' ? $name : (string) $row['client_id']) . "</option>";
-            }
-            echo "</select>";
-            echo "</div>";
-        } else {
-            echo Html::hidden('ms_source', ['value' => self::SOURCE_OWN]);
+        $sources = [self::SOURCE_OWN => 'Application dédiée à ce plugin'];
+        foreach ($applications as $id => $row) {
+            $name = trim((string) ($row['name'] ?? ''));
+            $sources[self::SOURCE_OAUTHSSO . $id] = 'Celle d’OAuthSSO : ' . ($name !== '' ? $name : (string) $row['client_id']);
         }
 
-        echo "<div data-glpisync-source='own'" . $hidden($source === self::SOURCE_OWN) . ">";
-        echo "<div class='row'>";
-        echo "<div class='col-md-6 mb-3'><label class='form-label' for='glpisync-tenant'>Identifiant du locataire "
-            . "(Tenant ID)</label><input class='form-control' type='text' id='glpisync-tenant' name='tenant_id' value='"
-            . htmlescape($values['tenant_id']) . "'></div>";
-        echo "<div class='col-md-6 mb-3'><label class='form-label' for='glpisync-client'>Identifiant de l’application "
-            . "(Client ID)</label><input class='form-control' type='text' id='glpisync-client' name='client_id' value='"
-            . htmlescape($values['client_id']) . "'></div>";
-        echo "</div>";
-        echo "<div class='mb-3'><label class='form-label' for='glpisync-secret'>Secret client</label>"
-            . "<input class='form-control' type='password' id='glpisync-secret' name='client_secret' value='' "
-            . "autocomplete='new-password' placeholder='"
-            . ($values['client_secret'] !== '' ? 'Enregistré — laisser vide pour le conserver' : 'Valeur du secret')
-            . "'></div>";
-        echo "</div>";
-
-        $connection($MICROSOFT, 'Tester la connexion');
-        $technicians($MICROSOFT, 'Techniciens synchronisés avec Outlook');
-        echo "</div>";
-        echo "</div>";
-
-        // ---- Google ----
-        $method($GOOGLE, 'Google Agenda — Google Workspace');
-
-        echo "<div class='mb-3'><label class='form-label' for='glpisync-google-key'>Clé du compte de service "
-            . "(fichier JSON)</label><textarea class='form-control font-monospace' rows='4' id='glpisync-google-key' "
-            . "name='google_key' placeholder='"
-            . (count($google_key) > 0 ? 'Enregistrée — laisser vide pour la conserver' : 'Collez ici le contenu du fichier JSON')
-            . "'></textarea></div>";
-        if (count($google_key) > 0) {
-            echo "<p class='mb-2'>Compte de service enregistré : <strong>"
-                . htmlescape((string) ($google_key['client_email'] ?? '')) . "</strong> — ID client à autoriser : "
-                . "<code>" . htmlescape((string) ($google_key['client_id'] ?? '')) . "</code></p>";
+        $methods = [];
+        foreach ([
+            $MICROSOFT => ['brand-windows', 'Outlook — Microsoft 365', 'Techniciens synchronisés avec Outlook', 'Tester la connexion'],
+            $GOOGLE => ['calendar', 'Google Agenda — Google Workspace', 'Techniciens synchronisés avec Google Agenda', 'Tester la connexion'],
+            $INVITE => ['mail', 'Invitation par e-mail', 'Techniciens prévenus par invitation', 'Vérifier la messagerie de GLPI'],
+        ] as $provider => [$icon, $title, $users_label, $test_label]) {
+            $error = self::getBlockingError($provider);
+            $method_users = array_keys($synchronized, $provider, true);
+            $methods[] = [
+                'provider' => $provider, 'icon' => $icon, 'title' => $title, 'users_label' => $users_label,
+                'test_label' => $test_label, 'users' => $method_users,
+                'help' => PluginGlpisyncCalendarHelp::button($provider),
+                'error' => $method_users !== [] ? $error : null,
+            ];
         }
-        $connection($GOOGLE, 'Tester la connexion');
-        $technicians($GOOGLE, 'Techniciens synchronisés avec Google Agenda');
-        echo "</div>";
-        echo "</div>";
-
-        // ---- Invitation ----
-        $method($INVITE, 'Invitation par e-mail');
 
         try {
-            $sender = PluginGlpisyncCalendarInviteClient::getSender();
-            echo "<p class='mb-0'>Expéditeur des invitations : <strong>" . htmlescape($sender['email']) . "</strong></p>";
+            $sender = PluginGlpisyncCalendarInviteClient::getSender()['email'];
         } catch (PluginGlpisyncCalendarApiException $e) {
-            echo "<p class='mb-0 text-secondary'>" . htmlescape($e->getMessage()) . "</p>";
+            $sender = $e->getMessage();
         }
-
-        $connection($INVITE, 'Vérifier la messagerie de GLPI');
-        $technicians($INVITE, 'Techniciens prévenus par invitation');
-        echo "</div>";
-        echo "</div>";
-
-        echo "<div class='mb-3'>";
-        echo "<button class='btn btn-primary' type='submit' name='update' value='1'>"
-            . "<i class='ti ti-device-floppy me-1'></i>Enregistrer</button>";
-        echo "</div>";
-        echo "</form>";
-
-        // ==================================================================
-        //  3. Suivi
-        // ==================================================================
-        $part('3. Suivi');
+        ob_start();
         self::renderStatus($synchronized);
+        $status = ob_get_clean();
+
+        \Glpi\Application\View\TemplateRenderer::getInstance()->display('@glpisynccalendar/config.html.twig', [
+            'action' => $web . '/front/config.form.php',
+            'with_csrf' => true,
+            'documentation' => PluginGlpisyncCalendarHelp::documentationButton(),
+            'direction' => self::getDirection(),
+            'directions' => self::DIRECTIONS,
+            'direction_help' => PluginGlpisyncCalendarHelp::button(PluginGlpisyncCalendarHelp::TAB_SETTINGS, 'Comment ça marche ?', 'direction'),
+            'private_events' => self::getPrivateMode(),
+            'private_modes' => self::PRIVATE_MODES,
+            'private_help' => PluginGlpisyncCalendarHelp::button(PluginGlpisyncCalendarHelp::TAB_SETTINGS, 'Comment ça marche ?', 'private'),
+            'microsoft' => $MICROSOFT,
+            'google' => $GOOGLE,
+            'sources' => $sources,
+            'source' => $source,
+            'tenant_id' => $values['tenant_id'],
+            'client_id' => $values['client_id'],
+            'has_client_secret' => $values['client_secret'] !== '',
+            'google_email' => $google_key['client_email'] ?? '',
+            'google_client_id' => $google_key['client_id'] ?? '',
+            'sender' => $sender,
+            'users' => $all_users,
+            'methods' => $methods,
+            'status' => $status,
+        ]);
 
         $oauthsso_apps = [];
         foreach ($applications as $row) {
@@ -949,7 +819,7 @@ class PluginGlpisyncCalendarConfig extends CommonDBTM
         $pending = (new PluginGlpisyncCalendarQueueRepository())->countPending();
 
         echo "<div class='card mb-3'>";
-        echo "<div class='card-header'><h3 class='card-title'>Suivi</h3>";
+        echo "<div class='card-header'><h3 class='card-title'><i class='ti ti-list-check me-2'></i>Suivi</h3>";
         echo "<div class='card-actions text-secondary'>"
             . htmlescape(self::DIRECTIONS[self::getDirection()]) . ' — '
             . sprintf('%d élément(s) en attente d’envoi', $pending) . "</div>";
