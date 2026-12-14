@@ -1,8 +1,8 @@
 # GLPI Sync Calendar
 
-[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](docs/index.md) ![GLPI](https://img.shields.io/badge/GLPI-11%20%7C%2012-0e8a16) ![Statut](https://img.shields.io/badge/statut-version%20de%20test-d4a72c) ![Licence](https://img.shields.io/badge/licence-GPL%20v3%2B-6e7781)
+[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](https://jcd-glpi-plugins.github.io/glpisynccalendar/) ![GLPI](https://img.shields.io/badge/GLPI-11%20%7C%2012-0e8a16) ![Statut](https://img.shields.io/badge/statut-version%20de%20test-d4a72c) ![Licence](https://img.shields.io/badge/licence-GPL%20v3%2B-6e7781)
 
-> 📖 **Documentation complète : [lire la documentation](docs/index.md)**
+> 📖 **Documentation complète : [lire la documentation](https://jcd-glpi-plugins.github.io/glpisynccalendar/)**
 >
 > Guide utilisateur, guide administrateur pas à pas (Microsoft 365, Google Workspace, invitation) et documentation développeur, avec des captures.
 
@@ -32,7 +32,7 @@ GLPI Sync Calendar (*glpisynccalendar*, anciennement *GLPISync365*) est un plugi
 
 Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.
 
-Le plugin est en **version de test**. Ce qui a été vérifié, et ce qui ne l'est pas encore, est écrit dans [Tests](docs/developpeur/tests.md).
+Le plugin est en **version de test**. Ce qui a été vérifié, et ce qui ne l'est pas encore, est écrit dans [Tests](https://jcd-glpi-plugins.github.io/glpisynccalendar/developpeur/tests.html).
 
 ## Prérequis
 
@@ -49,13 +49,13 @@ Le plugin est en **version de test**. Ce qui a été vérifié, et ce qui ne l'e
 3. Dans GLPI, ouvrez **Configuration > Plugins**, cliquez sur **Installer**, puis sur **Activer**.
 4. Réglez le plugin dans **Configuration > Générale > GLPI Sync Calendar**.
 
-Pour la mise à jour, le choix de la méthode et la préparation de Microsoft 365 ou de Google Workspace, suivez le [guide administrateur](docs/administrateur/index.md).
+Pour la mise à jour, le choix de la méthode et la préparation de Microsoft 365 ou de Google Workspace, suivez le [guide administrateur](https://jcd-glpi-plugins.github.io/glpisynccalendar/administrateur/).
 
 ## Documentation
 
-- [Guide utilisateur](docs/utilisateur/index.md) : ce qui arrive dans l'agenda, ce qui revient dans GLPI, questions fréquentes
-- [Guide administrateur](docs/administrateur/index.md) : installation, réglages, Outlook, limitation à un groupe, Google Agenda, invitation, dépannage
-- [Documentation développeur](docs/developpeur/index.md) : architecture, données, tests, différences GLPI 11 / 12
+- [Guide utilisateur](https://jcd-glpi-plugins.github.io/glpisynccalendar/utilisateur/) : ce qui arrive dans l'agenda, ce qui revient dans GLPI, questions fréquentes
+- [Guide administrateur](https://jcd-glpi-plugins.github.io/glpisynccalendar/administrateur/) : installation, réglages, Outlook, limitation à un groupe, Google Agenda, invitation, dépannage
+- [Documentation développeur](https://jcd-glpi-plugins.github.io/glpisynccalendar/developpeur/) : architecture, données, tests, différences GLPI 11 / 12
 - [Journal des modifications](CHANGELOG.md)
 
 ## Licence
